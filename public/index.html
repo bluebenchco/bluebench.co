@@ -35,25 +35,35 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: grid;
-      grid-template-rows: var(--band) 1fr var(--band);
-      overflow: clip;
       background: var(--light);
       color: var(--dark);
       font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Clip here, not on body: body overflow propagates to the viewport. */
+    .page {
+      display: grid;
+      grid-template-rows: var(--band) 1fr var(--band);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
     .band {
       background: var(--blue);
       filter: url(#wrinkled);
-      transform-origin: bottom center;
-      transform: scale(1.05, 2);
     }
 
-    .band:last-of-type { transform-origin: top center; }
+    .band.top {
+      transform-origin: bottom center;
+      transform: rotate(-1.5deg) scale(1.15, 2);
+    }
+
+    .band.bottom {
+      transform-origin: top center;
+      transform: rotate(1.5deg) scale(1.15, 2);
+    }
 
     main {
       place-self: center;
@@ -104,25 +114,27 @@
   </style>
 </head>
 <body>
-  <div class="band" aria-hidden="true"></div>
+  <div class="page">
+    <div class="band top" aria-hidden="true"></div>
 
-  <main>
-    <svg class="bench" viewBox="0 0 32 22" aria-hidden="true">
-      <g fill="currentColor">
-        <rect x="4" y="0" width="24" height="4" rx="1"/>
-        <rect x="7" y="4" width="2.5" height="5"/>
-        <rect x="22.5" y="4" width="2.5" height="5"/>
-        <rect x="1" y="9" width="30" height="4" rx="1"/>
-        <rect x="5" y="13" width="3" height="9" rx="0.5"/>
-        <rect x="24" y="13" width="3" height="9" rx="0.5"/>
-      </g>
-    </svg>
-    <h1><span>Blue Bench Co.</span> closed its doors in 2025.</h1>
-    <p>After 11 years of designing and building applications for awesome clients, we made the tough decision to close up shop. <mark>We’re trying something new.</mark></p>
-    <p class="thanks">Thanks to all our clients and partners who made Blue Bench possible!</p>
-  </main>
+    <main>
+      <svg class="bench" viewBox="0 0 32 22" aria-hidden="true">
+        <g fill="currentColor">
+          <rect x="4" y="0" width="24" height="4" rx="1"/>
+          <rect x="7" y="4" width="2.5" height="5"/>
+          <rect x="22.5" y="4" width="2.5" height="5"/>
+          <rect x="1" y="9" width="30" height="4" rx="1"/>
+          <rect x="5" y="13" width="3" height="9" rx="0.5"/>
+          <rect x="24" y="13" width="3" height="9" rx="0.5"/>
+        </g>
+      </svg>
+      <h1><span>Blue Bench Co.</span> closed its doors in 2025.</h1>
+      <p>After 11 years of designing and building applications for awesome clients, we made the tough decision to close up shop. <mark>We’re trying something new.</mark></p>
+      <p class="thanks">Thanks to all our clients and partners who made Blue Bench possible!</p>
+    </main>
 
-  <div class="band" aria-hidden="true"></div>
+    <div class="band bottom" aria-hidden="true"></div>
+  </div>
 
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">
     <filter id="wrinkled">
