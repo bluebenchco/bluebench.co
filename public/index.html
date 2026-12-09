@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue Bench Co.</title>
+  <meta name="description" content="Blue Bench Co. used to build websites. We shut it down in 2025. Onward and upward!">
+  <meta property="og:title" content="Blue Bench Co.">
+  <meta property="og:description" content="Blue Bench Co. used to build websites. We shut it down in 2025. Onward and upward!">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bluebench.co">
+  <meta name="theme-color" content="#0068fa">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bevan-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Bevan";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/fonts/bevan-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --blue: #0068fa;
+      --dark: #313e1c;
+      --light: #ecf7da;
+      --accent: #b9f887;
+      --band: clamp(3.5rem, 10vw, 7rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { color-scheme: light; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: var(--band) 1fr var(--band);
+      overflow: clip;
+      background: var(--light);
+      color: var(--dark);
+      font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .band {
+      background: var(--blue);
+      filter: url(#wrinkled);
+      transform-origin: bottom center;
+      transform: rotate(-1.5deg) scale(1.15, 2);
+    }
+
+    .band:last-of-type {
+      transform-origin: top center;
+      transform: rotate(1.5deg) scale(1.15, 2);
+    }
+
+    main {
+      place-self: center;
+      max-width: 42rem;
+      padding: clamp(2.5rem, 8vw, 5rem) 1.5rem;
+      text-align: center;
+    }
+
+    .bench {
+      width: clamp(3.5rem, 8vw, 5rem);
+      height: auto;
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Bevan", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.25rem, 6vw + 1rem, 4.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    h1 span { display: block; color: var(--blue); }
+
+    p {
+      margin: 1.5rem 0 0;
+      font-size: clamp(1.125rem, 1vw + 0.875rem, 1.5rem);
+      text-wrap: pretty;
+    }
+
+    mark {
+      background: linear-gradient(transparent 55%, var(--accent) 55%, var(--accent) 92%, transparent 92%);
+      color: inherit;
+      padding: 0 0.15em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.875rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="band" aria-hidden="true"></div>
+
+  <main>
+    <svg class="bench" viewBox="0 0 32 22" aria-hidden="true">
+      <g fill="currentColor">
+        <rect x="4" y="0" width="24" height="4" rx="1"/>
+        <rect x="7" y="4" width="2.5" height="5"/>
+        <rect x="22.5" y="4" width="2.5" height="5"/>
+        <rect x="1" y="9" width="30" height="4" rx="1"/>
+        <rect x="5" y="13" width="3" height="9" rx="0.5"/>
+        <rect x="24" y="13" width="3" height="9" rx="0.5"/>
+      </g>
+    </svg>
+    <h1><span>Blue Bench Co.</span> used to build websites.</h1>
+    <p>We shut it down in 2025. <mark>Onward and upward!</mark></p>
+    <footer>Thanks to everyone we built things with.</footer>
+  </main>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <filter id="wrinkled">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" stitchTiles="stitch"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
+  </svg>
+</body>
+</html>
